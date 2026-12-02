@@ -114,7 +114,7 @@
         renderAll();
         try { if (localStorage.getItem(draftKey)) document.querySelector('#restore-draft').hidden = false; } catch (_) { /* Optional local draft storage. */ }
     } catch (error) {
-        report('Conținutul inițial nu poate fi încărcat. Rulează node scripts/build.cjs sau importă un JSON valid.\n' + error.message, true);
+        report('Conținutul inițial nu poate fi încărcat. Rulează node editor/build.cjs sau importă un JSON valid.\n' + error.message, true);
         data = null;
         document.querySelectorAll('.editor-panel').forEach(section => { section.hidden = true; });
     }
@@ -249,7 +249,7 @@
             link.remove();
             setTimeout(() => URL.revokeObjectURL(link.href), 1000);
             updateDirty(false);
-            report('Fișierul site.json a fost descărcat. Înlocuiește content/site.json și rulează node scripts/build.cjs pentru a actualiza site-ul.');
+            report('Fișierul site.json a fost descărcat. Înlocuiește editor/site.json și rulează node editor/build.cjs pentru a actualiza site-ul.');
         } catch (error) { report(error.message, true); }
     });
     const saveFolder = document.querySelector('#save-folder');
@@ -279,8 +279,8 @@
         try {
             const exported = exportValue();
             const directory = await window.showDirectoryPicker({ mode: 'readwrite' });
-            await directory.getFileHandle('content-model.js');
-            await projectFile(directory, 'content/site.json');
+            await projectFile(directory, 'editor/content-model.js');
+            await projectFile(directory, 'editor/site.json');
             report('Se actualizează paginile site-ului…');
             const homepage = await (await projectFile(directory, 'index.html')).getFile();
             const site = window.LaAndreiSite.prepareSite(await homepage.text(), JSON.parse(exported));
@@ -296,21 +296,13 @@
                     throw new Error('Imagine inexistentă: ' + asset);
                 }
             }
-            const publicFiles = [];
-            for (const filename of window.LaAndreiSite.publicFiles) {
-                publicFiles.push([filename, await (await projectFile(directory, filename)).getFile()]);
-            }
-
-            await writeProjectFile(directory, 'content/site.json', exported);
-            await writeProjectFile(directory, 'content/editor-data.js', site.editorData);
+            await writeProjectFile(directory, 'editor/site.json', exported);
+            await writeProjectFile(directory, 'editor/editor-data.js', site.editorData);
             for (const [filename, html] of Object.entries(site.pages)) {
                 await writeProjectFile(directory, filename, html);
-                await writeProjectFile(directory, 'dist/' + filename, html);
             }
-            for (const [filename, file] of publicFiles) await writeProjectFile(directory, 'dist/' + filename, file);
-            for (const asset of site.referencedAssets) await writeProjectFile(directory, 'dist/' + asset, assets.get(asset));
             if (!formDirty && exportValue() === exported) updateDirty(false);
-            report('Datele, paginile HTML și folderul dist/ au fost actualizate. Reîncarcă pagina site-ului ca să vezi modificările.');
+            report('Datele și paginile HTML au fost actualizate direct în folderul site-ului. Reîncarcă pagina ca să vezi modificările.');
         } catch (error) {
             if (error.name === 'AbortError') report('Salvarea a fost anulată. Ciorna este păstrată.');
             else report('Salvarea nu s-a finalizat. Selectează folderul proiectului La Andrei sau folosește descărcarea JSON.\n' + error.message, true);

@@ -1,4 +1,4 @@
-{
+window.LA_ANDREI_CONTENT = {
   "version": 1,
   "business": {
     "name": "La Andrei",
@@ -20,7 +20,7 @@
       "categoryLabel": "Shaorma",
       "grams": 700,
       "unit": "g",
-      "price": 35,
+      "price": 36,
       "description": "Carne, cartofi, legume și sosuri, într-o lipie pe măsura poftei.",
       "ingredients": [
         "Lipie",
@@ -387,4 +387,4 @@
       "visible": true
     }
   ]
-}
+};

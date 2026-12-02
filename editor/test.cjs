@@ -3,9 +3,9 @@ const os = require('node:os');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const vm = require('node:vm');
-const model = require('../content-model.js');
+const model = require('./content-model.js');
 const { build, replaceRegion } = require('./build.cjs');
-const fullMenu = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../content/site.json'), 'utf8'));
+const fullMenu = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'site.json'), 'utf8'));
 const data = { ...fullMenu, products: fullMenu.products.slice(0, 3) };
 const copy = (value) => JSON.parse(JSON.stringify(value));
 let assertions = 0;
@@ -115,9 +115,9 @@ check('Review avatars support safe local photos and default initials', () => {
 
 const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'la-andrei-test-'));
 try {
-    fs.mkdirSync(path.join(fixture, 'content'));
+    fs.mkdirSync(path.join(fixture, 'editor'));
     fs.mkdirSync(path.join(fixture, 'assets'));
-    const sourcePath = path.join(fixture, 'content/site.json');
+    const sourcePath = path.join(fixture, 'editor/site.json');
     const indexPath = path.join(fixture, 'index.html');
     const template = '<!doctype html><html><head><title>Vechi</title><meta name="description" content="Vechi"><meta property="og:title" content="Vechi"><meta property="og:description" content="Vechi"><!-- SCHEMA:START --><!-- SCHEMA:END --></head><body><nav><a data-nav="home" href="index.html">Acasă</a><a data-nav="menu" href="meniu.html">Meniu</a><a data-nav="contact" href="contact.html">Contact</a></nav><main id="continut"><!-- MENU:START --><!-- MENU:END --><section id="recenzii"><!-- REVIEWS:START --><!-- REVIEWS:END --></section><section id="locatie"><a data-business-link="bolt" href="https://old.example">Bolt</a><a data-business-phone href="tel:old">Telefon</a><span data-business-text="address">Vechi</span><iframe data-business-map src="old"></iframe><!-- BUSINESS:START --><!-- BUSINESS:END --></section></main></body></html>';
     fs.writeFileSync(indexPath, template);
@@ -131,13 +131,11 @@ try {
         const once = fs.readFileSync(indexPath, 'utf8');
         build(fixture);
         assert.equal(fs.readFileSync(indexPath, 'utf8'), once);
-        assert.equal(fs.readFileSync(path.join(fixture, 'dist/index.html'), 'utf8'), once);
-        assert.ok(fs.existsSync(path.join(fixture, 'dist/assets/real-shawarma-large.jpg')));
-        assert.ok(!fs.existsSync(path.join(fixture, 'dist/editor.html')));
-        assert.ok(!fs.existsSync(path.join(fixture, 'dist/content')));
-        assert.ok(!fs.existsSync(path.join(fixture, 'dist/scripts')));
+        assert.ok(!fs.existsSync(path.join(fixture, 'dist')));
+        assert.ok(!fs.existsSync(path.join(fixture, 'editor', 'editor.html')));
+        assert.ok(!fs.existsSync(path.join(fixture, 'scripts')));
         const scope = {};
-        vm.runInNewContext(fs.readFileSync(path.join(fixture, 'content/editor-data.js'), 'utf8'), { window: scope });
+        vm.runInNewContext(fs.readFileSync(path.join(fixture, 'editor/editor-data.js'), 'utf8'), { window: scope });
         assert.equal(scope.LA_ANDREI_CONTENT.products.length, 3);
     });
     check('Menu page includes every visible dish and contact page includes the location', () => {
@@ -161,7 +159,7 @@ try {
         assert.ok(!contact.includes('id="load-map"'));
         assert.ok(contact.includes('data-nav="contact" href="contact.html" aria-current="page"'));
         assert.ok(!contact.includes('class="food-card'));
-        for (const file of ['meniu.html', 'contact.html']) assert.equal(fs.readFileSync(path.join(fixture, 'dist', file), 'utf8'), fs.readFileSync(path.join(fixture, file), 'utf8'));
+        for (const file of ['meniu.html', 'contact.html']) assert.ok(fs.existsSync(path.join(fixture, file)));
         fs.writeFileSync(sourcePath, JSON.stringify(data));
         build(fixture);
     });

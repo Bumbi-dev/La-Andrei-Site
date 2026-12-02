@@ -4,8 +4,6 @@
 }(globalThis, function (model) {
     'use strict';
 
-    const publicFiles = Object.freeze(['style.css', 'navbar.js', 'robots.txt']);
-
     function replaceRegion(html, name, rendered, required = true) {
         const start = '<!-- ' + name + ':START -->';
         const end = '<!-- ' + name + ':END -->';
@@ -127,5 +125,5 @@
         return { data, pages, referencedAssets, editorData };
     }
 
-    return { prepareSite, publicFiles, replaceRegion };
+    return { prepareSite, replaceRegion };
 }));
