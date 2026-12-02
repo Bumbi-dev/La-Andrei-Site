@@ -4,6 +4,8 @@ window.LA_ANDREI_CONTENT = {
     "name": "La Andrei",
     "city": "Sibiu",
     "address": "Complex Aida, Bulevardul General Vasile Milea",
+    "glovoUrl": "https://glovoapp.com/ro/",
+    "woltUrl": "https://wolt.com/ro/",
     "boltUrl": "https://food.bolt.eu/ro-ro/803-sibiu/p/149394-shaorma-la-andrei/",
     "mapsUrl": "https://maps.google.com/?q=45.78860777%2C24.15142839",
     "phone": "+40767666909",
@@ -18,7 +20,7 @@ window.LA_ANDREI_CONTENT = {
       "categoryLabel": "Shaorma",
       "grams": 700,
       "unit": "g",
-      "price": 36,
+      "price": 35,
       "description": "Carne, cartofi, legume și sosuri, într-o lipie pe măsura poftei.",
       "ingredients": [
         "Lipie",

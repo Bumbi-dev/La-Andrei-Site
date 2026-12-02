@@ -40,12 +40,17 @@
             } catch (_) { errors.push(label + ': folosiți un link HTTPS oficial.'); }
             return result;
         }
+        function optionalUrl(value, label, hosts, fallback) {
+            return value === undefined || value === '' ? fallback : url(value, label, hosts);
+        }
         const sourceBusiness = object(input.business) ? input.business : {};
         if (!object(input.business)) errors.push('Datele restaurantului lipsesc.');
         const business = {
             name: text(sourceBusiness.name, 'Numele restaurantului', 100),
             city: text(sourceBusiness.city, 'Orașul', 100),
             address: text(sourceBusiness.address, 'Adresa', 300),
+            glovoUrl: optionalUrl(sourceBusiness.glovoUrl, 'Linkul Glovo', ['glovoapp.com', 'www.glovoapp.com'], 'https://glovoapp.com/ro/'),
+            woltUrl: optionalUrl(sourceBusiness.woltUrl, 'Linkul Wolt', ['wolt.com', 'www.wolt.com'], 'https://wolt.com/ro/'),
             boltUrl: url(sourceBusiness.boltUrl, 'Linkul Bolt Food', ['food.bolt.eu']),
             mapsUrl: url(sourceBusiness.mapsUrl, 'Linkul Google Maps', ['maps.google.com', 'www.google.com', 'maps.app.goo.gl']),
             phone: text(sourceBusiness.phone, 'Telefon', 40, false),

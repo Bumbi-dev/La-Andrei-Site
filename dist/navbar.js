@@ -111,6 +111,35 @@ if (productDialogs.length && typeof productDialogs[0].showModal === 'function') 
     });
 }
 
+// Replace the old provider-specific wording while keeping the generated links reusable.
+document.querySelectorAll('.bolt-link').forEach((link) => {
+    link.querySelectorAll('.order-full').forEach((label) => { label.textContent = 'Comandă acum'; });
+    link.setAttribute('aria-label', (link.getAttribute('aria-label') || '').replace(/Comand\S*(?:\s+pe)?\s+Bolt\s+Food/iu, 'Comandă acum'));
+    link.childNodes.forEach((node) => {
+        if (node.nodeType === Node.TEXT_NODE && /Bolt\s+Food/iu.test(node.nodeValue)) node.nodeValue = 'Comandă acum';
+    });
+});
+
+const orderDialog = document.querySelector('#order-dialog');
+if (orderDialog && typeof orderDialog.showModal === 'function') {
+    let orderOpener = null;
+    document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('.bolt-link');
+        if (!trigger || orderDialog.open) return;
+        event.preventDefault();
+        orderOpener = trigger;
+        orderDialog.showModal();
+        document.body.classList.add('dialog-open');
+    });
+    orderDialog.addEventListener('click', (event) => {
+        if (event.target === orderDialog) orderDialog.close();
+    });
+    orderDialog.addEventListener('close', () => {
+        document.body.classList.remove('dialog-open');
+        if (orderOpener && orderOpener.isConnected) orderOpener.focus({ preventScroll: true });
+    });
+}
+
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
     const observer = new IntersectionObserver((entries) => {

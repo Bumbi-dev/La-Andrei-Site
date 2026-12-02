@@ -106,7 +106,7 @@
             return data.reviews.some(review => review.visible) ? visibleSection : visibleSection.replace('<section ', '<section hidden ');
         });
         // Declarative links and text let the template keep its layout while sharing the same source.
-        html = html.replace(/(<a\b[^>]*\bdata-business-link="(bolt|maps)"[^>]*\bhref=")[^"]*(")/g, (_, before, type, after) => before + model.escapeHtml(type === 'bolt' ? data.business.boltUrl : data.business.mapsUrl) + after);
+        html = html.replace(/(<a\b[^>]*\bdata-business-link="(glovo|wolt|bolt|maps)"[^>]*\bhref=")[^"]*(")/g, (_, before, type, after) => before + model.escapeHtml({ glovo: data.business.glovoUrl, wolt: data.business.woltUrl, bolt: data.business.boltUrl, maps: data.business.mapsUrl }[type]) + after);
         html = html.replace(/(<(?:span|strong)\b[^>]*\bdata-business-text="(name|city|address)"[^>]*>)[\s\S]*?(<\/(?:span|strong)>)/g, (_, before, key, after) => before + model.escapeHtml(data.business[key]) + after);
         html = html.replace(/<a\b[^>]*\bdata-business-phone\b[^>]*>[\s\S]*?<\/a>/g, (link) => {
             let result = link.replace(/\s+hidden(?:="[^"]*")?/g, '');
