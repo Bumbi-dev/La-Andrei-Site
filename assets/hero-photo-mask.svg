@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="441" viewBox="0 0 576 441">
+  <defs>
+    <path id="photo" d="M4 131C49 111 126 95 208 75C295 50 402 22 472 25C495 20 520 64 532 101L565 179C531 201 467 242 405 280L248 386C224 410 192 437 166 440C145 442 118 431 99 408C61 372 32 323 14 282C0 249 0 188 4 131Z"/>
+    <filter id="soft-background" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <!-- The opaque core retains the original food pixels; only the surrounding background fades. -->
+  <use href="#photo" fill="white" filter="url(#soft-background)"/>
+  <use href="#photo" fill="white"/>
+</svg>

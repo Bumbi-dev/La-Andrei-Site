@@ -75,7 +75,7 @@
                 </div>
                 ${phone ? `<div class="contact-phone"><span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4 1 1 5-2 2a15 15 0 0 0 5 5l2-2 5 1 1 4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg></span><div><p class="contact-kicker">Ai o întrebare? Sună-ne</p><a href="tel:${h(phone)}">${h(phoneLabel)}</a></div></div>` : ''}
                 ${business.email || business.hours.length ? `<div class="contact-details contact-extra">${extraDetails}</div>` : ''}
-                <div class="contact-delivery"><p class="contact-kicker">Preferi să rămâi acasă?</p><h3>Venim noi cu gustul bun.</h3><p>Alege ce îți place din meniu și comandă prin Bolt Food.</p><a class="button button-primary bolt-link" href="${h(business.boltUrl)}" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a></div>
+                <div class="contact-delivery"><p class="contact-kicker">Preferi să rămâi acasă?</p><h3>Venim noi cu gustul bun.</h3><a class="button button-primary bolt-link" href="${h(business.boltUrl)}" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a></div>
             </div>
             <div class="contact-map">
                 <div class="contact-map-heading"><div><p class="contact-kicker">La un drum distanță</p><h2>Ne găsești aici.</h2></div><span class="contact-city">${h(business.city)}</span></div>

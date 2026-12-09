@@ -2825,3 +2825,83 @@ html {
     inset: auto;
     padding: 0 24px 24px;
 }
+
+.hero {
+    background: #202020 url("assets/hero-background-wide.png") center / cover no-repeat;
+}
+
+.hero::before {
+    z-index: -2;
+    background: linear-gradient(180deg, #101010cf 0%, #10101080 35%, #10101000 70%);
+}
+
+.hero-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    padding-top: calc(66px + var(--header-height, 89px));
+    padding-bottom: 78px;
+}
+
+.hero-copy {
+    text-align: left;
+}
+
+.hero .hero-title-line,
+.hero .hero-actions,
+.hero .hero-socials {
+    justify-content: flex-start;
+}
+
+.hero-visual {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    width: 100%;
+    padding-top: calc(var(--header-height, 89px) + 15px);
+    pointer-events: none;
+}
+
+/* The photo stays original; the mask fades the backdrop outside the food silhouette. */
+.hero-photo[src$="hero-shaorma.jpg"] {
+    position: relative;
+    z-index: 0;
+    inset: auto;
+    width: min(50%, 700px);
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+    object-position: center;
+    transform: none;
+    filter: none;
+    -webkit-mask: url("assets/hero-photo-mask.svg") center / 100% 100% no-repeat;
+    mask: url("assets/hero-photo-mask.svg") center / 100% 100% no-repeat;
+}
+
+@media (max-width: 580px) {
+    .hero-inner {
+        align-items: flex-start;
+        padding-top: calc(41px + var(--header-height, 73px));
+        padding-bottom: 290px;
+    }
+
+    .hero-visual {
+        align-items: flex-end;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    .hero-photo[src$="hero-shaorma.jpg"] {
+        width: min(100%, 496px);
+    }
+
+    .hero-stamp {
+        right: 0;
+        bottom: 26px;
+        width: 112px;
+        height: 112px;
+    }
+}
