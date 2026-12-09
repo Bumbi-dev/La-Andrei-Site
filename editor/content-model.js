@@ -139,7 +139,7 @@
     }
     function renderProductDialog(item, business) {
         const h = escapeHtml;
-        return '<dialog class="product-dialog" id="product-' + h(item.id) + '" aria-labelledby="product-title-' + h(item.id) + '"><div class="product-dialog-panel">' +
+        return '<dialog class="product-dialog" data-product-category="' + h(item.category) + '" id="product-' + h(item.id) + '" aria-labelledby="product-title-' + h(item.id) + '"><div class="product-dialog-panel">' +
             '<form method="dialog" class="product-dialog-close"><button type="submit" aria-label="Închide detaliile preparatului" autofocus><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>' +
             '<div class="product-dialog-hero"><div class="product-dialog-photo"><img class="product-dialog-image" src="' + h(item.image) + '" alt="' + h(item.imageAlt) + '" width="1200" height="675" loading="lazy"></div>' +
             '<div class="product-dialog-heading"><p class="eyebrow">' + h(item.categoryLabel) + '</p><h2 id="product-title-' + h(item.id) + '">' + h(item.name) + '</h2></div></div>' +
@@ -155,7 +155,7 @@
         const visibleProducts = data.products.filter((item) => item.visible).slice(0, options.limit === undefined ? Infinity : options.limit);
         const categories = new Map(visibleProducts.map((item) => [item.category, item.categoryLabel]));
         const buttons = '<button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="menu-grid">Toate</button>' + Array.from(categories, ([id, label]) => '<button class="filter-button" type="button" data-filter="' + escapeHtml(id) + '" aria-pressed="false" aria-controls="menu-grid">' + escapeHtml(label) + '</button>').join('');
-        return '<div class="menu-filters" role="group" aria-label="Filtrează meniul">' + buttons + '</div>\n<div class="menu-grid" id="menu-grid">\n' + (visibleProducts.length ? visibleProducts.map((item) => renderProduct(item, data.business, { modal: true })).join('\n') : '<p class="menu-empty">Meniul este în curs de actualizare. Descoperă oferta disponibilă pe Bolt Food.</p>') + '\n</div>\n<p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>\n' + visibleProducts.map(item => renderProductDialog(item, data.business)).join('\n');
+        return '<div class="menu-filters" role="group" aria-label="Filtrează meniul">' + '\n    ' + buttons.replace(/<\/button><button/g, '</button>\n    <button') + '\n</div>\n<div class="menu-grid" id="menu-grid">\n' + (visibleProducts.length ? visibleProducts.map((item) => renderProduct(item, data.business, { modal: true })).join('\n') : '<p class="menu-empty">Meniul este în curs de actualizare. Descoperă oferta disponibilă pe Bolt Food.</p>') + '\n</div>\n<p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>\n' + visibleProducts.map(item => renderProductDialog(item, data.business)).join('\n');
     }
     function renderReviews(data) {
         const reviews = data.reviews.filter((review) => review.visible);

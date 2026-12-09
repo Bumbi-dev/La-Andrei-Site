@@ -50,6 +50,7 @@
             '<p class="breadcrumbs"><a href="index.html">Acasă</a><span aria-hidden="true">/</span>Meniu</p><p class="eyebrow">Shaorma & kebab · ' + h(business.city) + '</p>' +
             '<h1 id="menu-page-title">Meniul <span>' + h(business.name) + '.</span></h1><p class="page-description">În lipie sau la farfurie? Alege un preparat pentru ingrediente, gramaj și preț.</p></div></section>' +
             '<section class="menu-section section-space" id="meniu" aria-label="Toate preparatele"><div class="container">' + model.renderMenu(data) +
+            '<p class="menu-ingredient-note">Sosul Tzatziki este pregătit în locație, în stil Tzatziki.</p>' +
             '<p class="menu-ingredient-note">Ai întrebări despre ingrediente sau alergeni? <a href="contact.html">Contactează restaurantul.</a></p>' +
             '<div class="menu-footer"><p>Ți-ai ales preferatul?</p><a class="text-link bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a></div></div></section></main>';
         const pin = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';

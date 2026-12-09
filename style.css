@@ -8,9 +8,9 @@
     --text: #f9f6f0;
     --muted: #b8b4af;
     --line: #ffffff17;
-    --bolt: #34d186;
-    --bolt-hover: #5ae1a2;
-    --order-hover: #66cddd;
+    --bolt: #ffdb32;
+    --bolt-hover: #ffe66b;
+    --order-hover: #ffe66b;
 }
 
 * {
@@ -346,6 +346,10 @@ h1 span {
     fill: currentColor;
 }
 
+.social-link[data-social="instagram"] svg {
+    fill: none;
+}
+
 .social-link[href]:hover {
     color: var(--text);
     transform: translateY(-2px);
@@ -564,7 +568,10 @@ h1 span {
 }
 
 .food-price {
-    color: var(--red);
+    color: #ffdb32;
+    text-shadow: -1px -1px 0 var(--red), 0 -1px 0 var(--red), 1px -1px 0 var(--red),
+        -1px 0 0 var(--red), 1px 0 0 var(--red),
+        -1px 1px 0 var(--red), 0 1px 0 var(--red), 1px 1px 0 var(--red);
     font-size: 2rem;
     font-weight: 800;
     line-height: 1;
@@ -662,6 +669,62 @@ h1 span {
     display: inline-block;
     margin-top: 4px;
     font-size: 0.875rem;
+}
+
+.about-hours {
+    margin-top: 36px;
+    padding: clamp(18px, 2.4vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+}
+
+.about-hours h3 {
+    margin: 0 0 24px;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    text-align: center;
+}
+
+.about-hours-list {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(148px, 1fr);
+    gap: 0;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 4px 0 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--muted) #ffffff0a;
+}
+
+.about-hours-list > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 18px 8px;
+    border-right: 1px solid var(--line);
+    text-align: center;
+}
+
+.about-hours-list > div:last-child {
+    border-right: 0;
+}
+
+.about-hours-list dt {
+    color: var(--text);
+    font-size: clamp(1.1rem, 2.4vw, 1.45rem);
+    font-weight: 800;
+}
+
+.about-hours-list dd {
+    margin: 0;
+    font-size: clamp(1.15rem, 1.7vw, 1.3rem);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .location-grid {
@@ -1340,7 +1403,7 @@ address span {
 
 .button.bolt-link {
     background: var(--bolt);
-    color: #082c1d;
+    color: #191919;
     border-color: transparent;
 }
 
@@ -1356,7 +1419,7 @@ address span {
 
 .food-order.bolt-link .icon {
     background: var(--bolt);
-    color: #082c1d;
+    color: #191919;
     border-color: var(--bolt);
 }
 
@@ -2232,7 +2295,7 @@ html {
 }
 
 .order-dialog-panel h2 {
-    margin: 0 36px 36px 0;
+    margin: 0 36px 24px 0;
     font-size: clamp(1.65rem, 3.8vw, 2.35rem);
     line-height: 1.3;
     letter-spacing: 0;
@@ -2268,7 +2331,7 @@ html {
 .order-options {
     display: grid;
     gap: 18px;
-    padding-top: 44px;
+    padding-top: 24px;
     border-top: 1px solid #ffffff35;
 }
 
@@ -2319,7 +2382,7 @@ html {
     min-height: 0;
     justify-content: center;
     gap: 24px;
-    margin-top: 15px;
+    margin-top: 0;
     padding: 12px 18px;
     border: 1px solid #ffffff70;
     border-radius: 16px;
@@ -2359,7 +2422,7 @@ html {
     }
 
     .order-dialog-panel h2 {
-        margin-bottom: 28px;
+        margin-bottom: 20px;
     }
 
     .order-dialog-close {
@@ -2369,7 +2432,7 @@ html {
 
     .order-options {
         gap: 14px;
-        padding-top: 34px;
+        padding-top: 20px;
     }
 
     .order-option {
@@ -2696,4 +2759,46 @@ html {
         padding: 10px 14px;
         font-size: 0.875rem;
     }
+}
+
+/* Drinks use uncropped packshots instead of the food-photo zoom. */
+.food-card[data-category="bauturi"] .food-image {
+    background: #000;
+}
+
+.food-card[data-category="bauturi"] .food-image img,
+.food-card[data-category="bauturi"]:hover .food-image img {
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    transform: none;
+    background: #000;
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-hero {
+    height: auto;
+    background: #000;
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-hero::after {
+    display: none;
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-photo {
+    position: relative;
+    inset: auto;
+    height: clamp(240px, 40dvh, 360px);
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-image {
+    object-fit: contain;
+    object-position: center;
+    padding: 16px;
+    transform: none;
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-heading {
+    position: relative;
+    inset: auto;
+    padding: 0 24px 24px;
 }
