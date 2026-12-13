@@ -55,7 +55,7 @@
         document.querySelectorAll('[data-panel-content]').forEach((section) => { section.hidden = section.dataset.panelContent !== name; });
     }
     function renderProductList() {
-        document.querySelector('#product-list').innerHTML = data.products.length ? data.products.map((item) => '<button type="button" class="item-button' + (item.id === selectedProduct ? ' is-selected' : '') + '" data-product-id="' + h(item.id) + '"><strong>' + h(item.name) + '</strong><span>' + item.price.toLocaleString('ro-RO') + ' lei · ' + (item.visible ? item.available ? 'Disponibil' : 'Indisponibil' : 'Ascuns') + '</span></button>').join('') : '<p class="list-note">Adaugă primul produs.</p>';
+        document.querySelector('#product-list').innerHTML = data.products.length ? data.products.map((item) => '<button type="button" class="item-button' + (item.id === selectedProduct ? ' is-selected' : '') + '" data-product-id="' + h(item.id) + '"><strong>' + h(item.name) + '</strong><span>' + [item.price, item.largePrice].filter(value => value !== undefined).map(value => value.toLocaleString('ro-RO')).join('/') + ' lei · ' + (item.visible ? item.available ? 'Disponibil' : 'Indisponibil' : 'Ascuns') + '</span></button>').join('') : '<p class="list-note">Adaugă primul produs.</p>';
     }
     function renderReviewList() {
         document.querySelector('#review-list').innerHTML = data.reviews.length ? data.reviews.map((review) => '<button type="button" class="item-button' + (review.id === selectedReview ? ' is-selected' : '') + '" data-review-id="' + h(review.id) + '"><strong>' + h(review.author) + '</strong><span>Exemplu fictiv · ' + review.rating + '/5 · ' + (review.visible ? 'Afișat' : 'Ascuns') + '</span></button>').join('') : '<p class="list-note">Nu există exemple. Poți adăuga unul.</p>';
@@ -63,12 +63,18 @@
     function productFromForm() {
         const values = new FormData(productForm);
         const split = (name) => String(values.get(name) || '').split(',').map(value => value.trim()).filter(Boolean);
-        return {
+        const item = {
             id: values.get('id'), name: values.get('name'), category: values.get('category'), categoryLabel: values.get('categoryLabel'),
             price: Number(values.get('price')), grams: values.get('grams') === '' ? null : Number(values.get('grams')), unit: values.get('unit') || 'g', description: values.get('description'),
             ingredients: split('ingredients'), allergens: split('allergens'), image: values.get('image'), imageAlt: values.get('imageAlt'), badge: values.get('badge'),
             available: values.has('available'), visible: values.has('visible')
         };
+        if (values.get('largePrice') !== '' || values.get('largeGrams') !== '') {
+            item.largePrice = Number(values.get('largePrice'));
+            item.largeGrams = Number(values.get('largeGrams'));
+        }
+        if (values.get('dialogDescription')) item.dialogDescription = values.get('dialogDescription');
+        return item;
     }
     function updatePreview() {
         if (!selectedProduct) { document.querySelector('#product-preview').innerHTML = '<p class="preview-note">Adaugă un produs pentru previzualizare.</p>'; return; }
@@ -84,7 +90,10 @@
         selectedProduct = id;
         const item = data.products.find(product => product.id === id);
         productForm.hidden = !item;
-        if (item) fillForm(productForm, item);
+        if (item) {
+            productForm.reset();
+            fillForm(productForm, item);
+        }
         formDirty = false;
         renderProductList();
         updatePreview();

@@ -83,6 +83,13 @@
                 visible: boolean(item.visible, prefix + 'vizibilitate'),
                 badge: text(item.badge === undefined ? '' : item.badge, prefix + 'etichetă', 80, false)
             };
+            if (item.largePrice !== undefined || item.largeGrams !== undefined) {
+                result.largePrice = item.largePrice;
+                result.largeGrams = item.largeGrams;
+                if (typeof result.largePrice !== 'number' || !Number.isFinite(result.largePrice) || result.largePrice <= 0 || result.largePrice > 10000 || Math.abs(Math.round(result.largePrice * 100) - result.largePrice * 100) > 0.000001) errors.push(prefix + 'prețul porției mari trebuie să fie pozitiv, cu maximum două zecimale.');
+                if (result.grams === null || !Number.isInteger(result.largeGrams) || result.largeGrams <= result.grams || result.largeGrams > 100000) errors.push(prefix + 'gramajul porției mari trebuie să fie un număr întreg mai mare decât gramajul porției mici.');
+            }
+            if (item.dialogDescription !== undefined) result.dialogDescription = text(item.dialogDescription, prefix + 'descrierea din detalii', 500, false);
             if (productIds.has(result.id)) errors.push(prefix + 'ID-ul este duplicat.');
             productIds.add(result.id);
             if (result.category === 'all') errors.push(prefix + 'categoria all este rezervată.');
@@ -121,41 +128,48 @@
     }
 
     const bagIcon = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>';
+    function formatPrice(item) {
+        return [item.price, item.largePrice].filter(value => value !== undefined).map(value => new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 }).format(value)).join('/');
+    }
+    function formatPortion(item) {
+        return item.grams === null ? 'Gramaj de confirmat' : [item.grams, item.largeGrams].filter(value => value !== undefined).join('/') + ' ' + (item.unit || 'g');
+    }
     function renderProduct(item, business, options = {}) {
         const h = escapeHtml;
-        const formattedPrice = new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 }).format(item.price);
+        const formattedPrice = formatPrice(item);
         const dialogId = 'product-' + item.id;
         const attributes = ' data-product-dialog="' + h(dialogId) + '" aria-haspopup="dialog" aria-controls="' + h(dialogId) + '"';
         const image = '<img src="' + h(item.image) + '" alt="' + h(item.imageAlt) + '" width="1200" height="675" loading="lazy" decoding="async">';
         return '<article class="food-card' + (item.available ? '' : ' is-unavailable') + '" data-category="' + h(item.category) + '" data-product-id="' + h(item.id) + '"' + (options.modal ? ' data-dialog-id="' + h(dialogId) + '"' : '') + '>\n' +
             '<div class="food-image">' + (options.modal ? '<a class="food-photo-trigger" href="#ingredients-' + h(item.id) + '"' + attributes + ' aria-label="Detalii despre ' + h(item.name) + '">' + image + '</a>' : image) + (item.badge ? '<span class="food-badge">' + h(item.badge) + '</span>' : '') + '</div>\n' +
-            '<div class="food-content"><p class="food-category">' + h(item.categoryLabel) + ' <span>·</span> ' + (item.grams === null ? 'Gramaj de confirmat' : item.grams + ' ' + (item.unit || 'g')) + '</p><h3>' + (options.modal ? '<a href="#ingredients-' + h(item.id) + '"' + attributes + '>' + h(item.name) + '</a>' : h(item.name)) + '</h3>' +
+            '<div class="food-content"><p class="food-category">' + h(item.categoryLabel) + ' <span>·</span> ' + formatPortion(item) + '</p><h3>' + (options.modal ? '<a href="#ingredients-' + h(item.id) + '"' + attributes + '>' + h(item.name) + '</a>' : h(item.name)) + '</h3>' +
             (item.description ? '<p class="food-description">' + h(item.description) + '</p>' : '') +
             '<details class="food-ingredients" id="ingredients-' + h(item.id) + '"><summary>Ingrediente</summary><p>' + (item.ingredients.length ? h(item.ingredients.join(', ')) + '.' : item.unit === 'ml' ? 'Consultă ingredientele de pe ambalaj.' : 'Lista ingredientelor se confirmă la restaurant.') + '</p></details>' +
             (options.modal ? '<button class="food-details-button" type="button"' + attributes + '>Ingrediente și gramaj</button>' : '') +
             (item.allergens.length ? '<p class="food-allergens"><strong>Alergeni:</strong> ' + h(item.allergens.join(', ')) + '.</p>' : '') +
             '<div class="food-bottom"><p class="food-price">' + formattedPrice + ' <span>lei</span></p>' +
-            (item.available ? '<a class="food-order bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Comandă ' + h(item.name.toLocaleLowerCase('ro-RO')) + ' pe Bolt Food">Comandă ' + bagIcon + '</a>' : '<span class="food-unavailable">Indisponibil momentan</span>') + '</div></div></article>';
+            (item.available ? '<a class="food-order bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="Comandă ' + h(item.name.toLocaleLowerCase('ro-RO')) + '">Comandă ' + bagIcon + '</a>' : '<span class="food-unavailable">Indisponibil momentan</span>') + '</div></div></article>';
     }
     function renderProductDialog(item, business) {
         const h = escapeHtml;
+        const description = item.dialogDescription || item.description;
         return '<dialog class="product-dialog" data-product-category="' + h(item.category) + '" id="product-' + h(item.id) + '" aria-labelledby="product-title-' + h(item.id) + '"><div class="product-dialog-panel">' +
             '<form method="dialog" class="product-dialog-close"><button type="submit" aria-label="Închide detaliile preparatului" autofocus><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></form>' +
             '<div class="product-dialog-hero"><div class="product-dialog-photo"><img class="product-dialog-image" src="' + h(item.image) + '" alt="' + h(item.imageAlt) + '" width="1200" height="675" loading="lazy"></div>' +
             '<div class="product-dialog-heading"><p class="eyebrow">' + h(item.categoryLabel) + '</p><h2 id="product-title-' + h(item.id) + '">' + h(item.name) + '</h2></div></div>' +
-            '<div class="product-dialog-copy"><div class="product-dialog-details"><div class="product-dialog-facts"><span>' + (item.grams === null ? 'Gramaj: <strong>De confirmat la restaurant</strong>' : 'Porție: <strong>' + item.grams + ' ' + (item.unit || 'g') + '</strong>') + '</span><span class="food-price">' + new Intl.NumberFormat('ro-RO', { maximumFractionDigits: 2 }).format(item.price) + ' <span>lei</span></span></div>' +
-            (item.description ? '<p class="product-dialog-description">' + h(item.description) + '</p>' : '') +
+            '<div class="product-dialog-copy"><div class="product-dialog-details"><div class="product-dialog-facts"><span>' + (item.grams === null ? 'Gramaj: <strong>De confirmat la restaurant</strong>' : 'Porție: <strong>' + formatPortion(item) + '</strong>') + '</span><span class="food-price">' + formatPrice(item) + ' <span>lei</span></span></div>' +
+            (description ? '<p class="product-dialog-description">' + h(description) + '</p>' : '') +
             '<h3>Ingrediente</h3>' + (item.ingredients.length ? '<ul class="product-ingredient-list">' + item.ingredients.map(ingredient => '<li>' + h(ingredient) + '</li>').join('') + '</ul>' : '<p class="product-dialog-description">' + (item.unit === 'ml' ? 'Consultă ingredientele de pe ambalaj.' : 'Lista ingredientelor se confirmă la restaurant.') + '</p>') +
             (item.allergens.length ? '<p class="food-allergens"><strong>Alergeni:</strong> ' + h(item.allergens.join(', ')) + '.</p>' : '') +
             '<p class="product-dialog-note">Pentru detalii despre ingrediente și alergeni, <a href="contact.html">contactează restaurantul</a>.</p>' +
             '</div><div class="product-dialog-order">' +
-            (item.available ? '<a class="button button-primary bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a>' : '<p class="food-unavailable">Indisponibil momentan</p>') + '</div></div></div></dialog>';
+            (item.available ? '<a class="button button-primary bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer">Comandă acum</a>' : '<p class="food-unavailable">Indisponibil momentan</p>') + '</div></div></div></dialog>';
     }
     function renderMenu(data, options = {}) {
         const visibleProducts = data.products.filter((item) => item.visible).slice(0, options.limit === undefined ? Infinity : options.limit);
         const categories = new Map(visibleProducts.map((item) => [item.category, item.categoryLabel]));
         const buttons = '<button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true" aria-controls="menu-grid">Toate</button>' + Array.from(categories, ([id, label]) => '<button class="filter-button" type="button" data-filter="' + escapeHtml(id) + '" aria-pressed="false" aria-controls="menu-grid">' + escapeHtml(label) + '</button>').join('');
-        return '<div class="menu-filters" role="group" aria-label="Filtrează meniul">' + '\n    ' + buttons.replace(/<\/button><button/g, '</button>\n    <button') + '\n</div>\n<div class="menu-grid" id="menu-grid">\n' + (visibleProducts.length ? visibleProducts.map((item) => renderProduct(item, data.business, { modal: true })).join('\n') : '<p class="menu-empty">Meniul este în curs de actualizare. Descoperă oferta disponibilă pe Bolt Food.</p>') + '\n</div>\n<p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>\n' + visibleProducts.map(item => renderProductDialog(item, data.business)).join('\n');
+        return '<div class="menu-filters" role="group" aria-label="Filtrează meniul">' + '\n    ' + buttons.replace(/<\/button><button/g, '</button>\n    <button') + '\n</div>\n<div class="menu-grid" id="menu-grid">\n' + (visibleProducts.length ? visibleProducts.map((item) => renderProduct(item, data.business, { modal: true })).join('\n') : '<p class="menu-empty">Meniul este în curs de actualizare. Descoperă opțiunile de comandă online.</p>') + '\n</div>\n<p class="visually-hidden" id="filter-status" role="status" aria-live="polite"></p>\n' + visibleProducts.map(item => renderProductDialog(item, data.business)).join('\n');
     }
     function renderReviews(data) {
         const reviews = data.reviews.filter((review) => review.visible);

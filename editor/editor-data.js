@@ -428,8 +428,8 @@ window.LA_ANDREI_CONTENT = {
       "badge": ""
     },
     {
-      "id": "crispy-mic-farfurie",
-      "name": "Crispy mic la farfurie",
+      "id": "crispy-farfurie",
+      "name": "Crispy la farfurie mic/mare",
       "category": "crispy",
       "categoryLabel": "Crispy",
       "grams": 400,
@@ -449,41 +449,17 @@ window.LA_ANDREI_CONTENT = {
       ],
       "allergens": [],
       "image": "assets/menu-photo-04.jpg",
-      "imageAlt": "Crispy mic la farfurie",
+      "imageAlt": "Crispy la farfurie mic/mare",
       "available": true,
       "visible": true,
-      "badge": ""
+      "badge": "",
+      "largePrice": 33,
+      "largeGrams": 700,
+      "dialogDescription": "Porția mică (400 g, 27 lei) conține 3 crispy-uri, iar porția mare (700 g, 33 lei) conține 5 crispy-uri. Ambele porții includ cartofi, legume, lipie și sosuri la alegere."
     },
     {
-      "id": "crispy-mare-farfurie",
-      "name": "Crispy mare la farfurie",
-      "category": "crispy",
-      "categoryLabel": "Crispy",
-      "grams": 700,
-      "unit": "g",
-      "price": 33,
-      "description": "Porție mare de crispy de pui, cartofi, legume, lipie și sosuri la alegere.",
-      "ingredients": [
-        "Cartofi",
-        "Crispy de pui",
-        "Varză",
-        "Castraveți murați",
-        "Ceapă",
-        "Ardei",
-        "Roșii",
-        "Lipie",
-        "Sosuri la alegere"
-      ],
-      "allergens": [],
-      "image": "assets/menu-photo-04.jpg",
-      "imageAlt": "Crispy mare la farfurie",
-      "available": true,
-      "visible": true,
-      "badge": ""
-    },
-    {
-      "id": "shaorma-crispy-mica",
-      "name": "Shaorma crispy mică",
+      "id": "shaorma-crispy",
+      "name": "Shaorma crispy mică/mare",
       "category": "crispy",
       "categoryLabel": "Crispy",
       "grams": 350,
@@ -498,41 +474,18 @@ window.LA_ANDREI_CONTENT = {
         "Ceapă",
         "Roșii",
         "Lipie",
-        "Sosuri la alegere"
+        "Sosuri la alegere",
+        "Castraveți murați (porția mare)"
       ],
       "allergens": [],
       "image": "assets/la-andrei-logo.png",
       "imageAlt": "La Andrei — Shaorma & Kebab",
       "available": true,
       "visible": true,
-      "badge": ""
-    },
-    {
-      "id": "shaorma-crispy-mare",
-      "name": "Shaorma crispy mare",
-      "category": "crispy",
-      "categoryLabel": "Crispy",
-      "grams": 450,
-      "unit": "g",
-      "price": 28,
-      "description": "Shaorma cu crispy de pui, cartofi, legume și sosuri la alegere.",
-      "ingredients": [
-        "Cartofi",
-        "Crispy de pui",
-        "Varză",
-        "Castraveți murați",
-        "Ceapă",
-        "Ardei",
-        "Roșii",
-        "Lipie",
-        "Sosuri la alegere"
-      ],
-      "allergens": [],
-      "image": "assets/la-andrei-logo.png",
-      "imageAlt": "La Andrei — Shaorma & Kebab",
-      "available": true,
-      "visible": true,
-      "badge": ""
+      "badge": "",
+      "largePrice": 28,
+      "largeGrams": 450,
+      "dialogDescription": "Porția mică conține 2 crispy-uri, iar porția mare conține 3 crispy-uri."
     },
     {
       "id": "sprite-330",

@@ -52,7 +52,7 @@
             '<section class="menu-section section-space" id="meniu" aria-label="Toate preparatele"><div class="container">' + model.renderMenu(data) +
             '<p class="menu-ingredient-note">Sosul Tzatziki este pregătit în locație, în stil Tzatziki.</p>' +
             '<p class="menu-ingredient-note">Ai întrebări despre ingrediente sau alergeni? <a href="contact.html">Contactează restaurantul.</a></p>' +
-            '<div class="menu-footer"><p>Ți-ai ales preferatul?</p><a class="text-link bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a></div></div></section></main>';
+            '<div class="menu-footer"><p>Ți-ai ales preferatul?</p><a class="text-link bolt-link" href="' + h(business.boltUrl) + '" target="_blank" rel="noopener noreferrer">Comandă acum</a></div></div></section></main>';
         const pin = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>';
         const phone = business.phone.replace(/[^+\d]/g, '');
         const phoneLabel = business.phone.replace(/^(\+40)(\d{3})(\d{3})(\d{3})$/, '$1 $2 $3 $4');
@@ -75,7 +75,7 @@
                 </div>
                 ${phone ? `<div class="contact-phone"><span class="contact-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 3 4 1 1 5-2 2a15 15 0 0 0 5 5l2-2 5 1 1 4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2Z"/></svg></span><div><p class="contact-kicker">Ai o întrebare? Sună-ne</p><a href="tel:${h(phone)}">${h(phoneLabel)}</a></div></div>` : ''}
                 ${business.email || business.hours.length ? `<div class="contact-details contact-extra">${extraDetails}</div>` : ''}
-                <div class="contact-delivery"><p class="contact-kicker">Preferi să rămâi acasă?</p><h3>Venim noi cu gustul bun.</h3><a class="button button-primary bolt-link" href="${h(business.boltUrl)}" target="_blank" rel="noopener noreferrer">Comandă pe Bolt Food</a></div>
+                <div class="contact-delivery"><p class="contact-kicker">Preferi să rămâi acasă?</p><h3>Venim noi cu gustul bun.</h3><a class="button button-primary bolt-link" href="${h(business.boltUrl)}" target="_blank" rel="noopener noreferrer">Comandă acum</a></div>
             </div>
             <div class="contact-map">
                 <div class="contact-map-heading"><div><p class="contact-kicker">La un drum distanță</p><h2>Ne găsești aici.</h2></div><span class="contact-city">${h(business.city)}</span></div>
@@ -86,7 +86,7 @@
     </main>`;
         return {
             'index.html': activeNavigation(home, 'home'),
-            'meniu.html': pageShell(home, menuMain, 'menu', 'Meniu · ' + business.name + ' · ' + business.city, 'Toate preparatele ' + business.name + ': ingrediente, gramaje și prețuri. Alege shaorma sau kebab și comandă prin Bolt Food.'),
+            'meniu.html': pageShell(home, menuMain, 'menu', 'Meniu · ' + business.name + ' · ' + business.city, 'Toate preparatele ' + business.name + ': ingrediente, gramaje și prețuri. Alege shaorma sau kebab și comandă online.'),
             'contact.html': pageShell(home, contactMain, 'contact', 'Contact și locație · ' + business.name + ' · ' + business.city, 'Găsește ' + business.name + ' în ' + business.city + '. Adresa restaurantului, telefon și indicații de orientare.')
         };
     }
@@ -98,7 +98,7 @@
         html = replaceRegion(html, 'BUSINESS', model.renderBusiness(data), false);
         html = replaceRegion(html, 'SCHEMA', model.renderSchema(data), false);
         const title = data.business.name + ' · Shaorma & Kebab în ' + data.business.city;
-        const description = data.business.name + ': shaorma și kebab în ' + data.business.city + '. Descoperă meniul, ingredientele și prețurile. Comandă prin Bolt Food sau găsește locația noastră.';
+        const description = data.business.name + ': shaorma și kebab în ' + data.business.city + '. Descoperă meniul, ingredientele și prețurile. Comandă online sau găsește locația noastră.';
         html = updateMetadata(html, title, description);
         html = html.replace(/<section\b[^>]*\bid="recenzii"[^>]*>/, (section) => {
             const visibleSection = section.replace(/\s+hidden(?:="[^"]*")?/g, '');

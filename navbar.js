@@ -111,15 +111,6 @@ if (productDialogs.length && typeof productDialogs[0].showModal === 'function') 
     });
 }
 
-// Replace the old provider-specific wording while keeping the generated links reusable.
-document.querySelectorAll('.bolt-link').forEach((link) => {
-    link.querySelectorAll('.order-full').forEach((label) => { label.textContent = 'Comandă acum'; });
-    link.setAttribute('aria-label', (link.getAttribute('aria-label') || '').replace(/Comand\S*(?:\s+pe)?\s+Bolt\s+Food/iu, 'Comandă acum'));
-    link.childNodes.forEach((node) => {
-        if (node.nodeType === Node.TEXT_NODE && /Bolt\s+Food/iu.test(node.nodeValue)) node.nodeValue = 'Comandă acum';
-    });
-});
-
 const orderDialog = document.querySelector('#order-dialog');
 if (orderDialog && typeof orderDialog.showModal === 'function') {
     let orderOpener = null;
