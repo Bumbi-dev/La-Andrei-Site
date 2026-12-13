@@ -1485,6 +1485,13 @@ address span {
     background: #151515;
 }
 
+.product-dialog-image[src$="shaorma-crispy-online.jpg"],
+.product-dialog-image[src$="salata-pui-online.jpg"] {
+    object-fit: contain;
+    transform: none;
+    background: #171717;
+}
+
 .food-ingredients {
     margin-top: 14px;
     border-top: 1px solid var(--line);

@@ -4,8 +4,8 @@ window.LA_ANDREI_CONTENT = {
     "name": "La Andrei",
     "city": "Sibiu",
     "address": "Complex Aida, Bulevardul General Vasile Milea",
-    "glovoUrl": "https://glovoapp.com/ro/",
-    "woltUrl": "https://wolt.com/ro/",
+    "glovoUrl": "https://glovoapp.com/ro/ro/sibiu/stores/florian-shaorma-sbu",
+    "woltUrl": "https://wolt.com/ro/rou/sibiu/restaurant/laandrei-67e188580bd3fc375bb3ac89",
     "boltUrl": "https://food.bolt.eu/ro-ro/803-sibiu/p/149394-shaorma-la-andrei/",
     "mapsUrl": "https://maps.google.com/?q=45.78860777%2C24.15142839",
     "phone": "+40767666909",
@@ -244,8 +244,8 @@ window.LA_ANDREI_CONTENT = {
         "Maioneză"
       ],
       "allergens": [],
-      "image": "assets/la-andrei-logo.png",
-      "imageAlt": "La Andrei",
+      "image": "assets/real-panini.jpg",
+      "imageAlt": "Panino cu pui pane, cartofi și legume",
       "available": true,
       "visible": true,
       "badge": ""
@@ -367,8 +367,8 @@ window.LA_ANDREI_CONTENT = {
         "Sosuri la alegere"
       ],
       "allergens": [],
-      "image": "assets/la-andrei-logo.png",
-      "imageAlt": "La Andrei — Shaorma & Kebab",
+      "image": "assets/salata-pui-online.jpg",
+      "imageAlt": "Salată cu pui, varză și roșii",
       "available": true,
       "visible": true,
       "badge": ""
@@ -478,8 +478,8 @@ window.LA_ANDREI_CONTENT = {
         "Castraveți murați (porția mare)"
       ],
       "allergens": [],
-      "image": "assets/la-andrei-logo.png",
-      "imageAlt": "La Andrei — Shaorma & Kebab",
+      "image": "assets/shaorma-crispy-online.jpg",
+      "imageAlt": "Lipie cu pui crispy, legume și sos",
       "available": true,
       "visible": true,
       "badge": "",
