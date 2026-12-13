@@ -2784,23 +2784,23 @@ html {
     }
 }
 
-/* Drinks use uncropped packshots instead of the food-photo zoom. */
+/* Drinks share a front-facing landscape packshot on the same charcoal backdrop. */
 .food-card[data-category="bauturi"] .food-image {
-    background: #000;
+    background: #202020 url("assets/drinks/background.jpg") center / cover no-repeat;
 }
 
 .food-card[data-category="bauturi"] .food-image img,
 .food-card[data-category="bauturi"]:hover .food-image img {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
-    padding: 12px;
+    padding: 0;
     transform: none;
-    background: #000;
+    background: transparent;
 }
 
 .product-dialog[data-product-category="bauturi"] .product-dialog-hero {
     height: auto;
-    background: #000;
+    background: #1b1b1b;
 }
 
 .product-dialog[data-product-category="bauturi"] .product-dialog-hero::after {
@@ -2814,10 +2814,20 @@ html {
 }
 
 .product-dialog[data-product-category="bauturi"] .product-dialog-image {
-    object-fit: contain;
+    object-fit: cover;
     object-position: center;
-    padding: 16px;
+    padding: 0;
     transform: none;
+}
+
+.food-card[data-category="bauturi"] .food-price {
+    font-size: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.product-dialog[data-product-category="bauturi"] .product-dialog-facts>.food-price {
+    color: #ffdb32;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+    white-space: normal;
 }
 
 .product-dialog[data-product-category="bauturi"] .product-dialog-heading {
