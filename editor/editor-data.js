@@ -244,8 +244,8 @@ window.LA_ANDREI_CONTENT = {
         "Maioneză"
       ],
       "allergens": [],
-      "image": "assets/real-panini.jpg",
-      "imageAlt": "Panino cu pui pane, cartofi și legume",
+      "image": "assets/la-andrei-logo.png",
+      "imageAlt": "Sigla La Andrei – Panino",
       "available": true,
       "visible": true,
       "badge": ""
@@ -367,8 +367,8 @@ window.LA_ANDREI_CONTENT = {
         "Sosuri la alegere"
       ],
       "allergens": [],
-      "image": "assets/salata-pui-online.jpg",
-      "imageAlt": "Salată cu pui, varză și roșii",
+      "image": "assets/la-andrei-logo.png",
+      "imageAlt": "Sigla La Andrei – Salată cu pui",
       "available": true,
       "visible": true,
       "badge": ""
@@ -394,8 +394,8 @@ window.LA_ANDREI_CONTENT = {
         "Sosuri la alegere"
       ],
       "allergens": [],
-      "image": "assets/real-panini.jpg",
-      "imageAlt": "Sandwich mic crispy",
+      "image": "assets/la-andrei-logo.png",
+      "imageAlt": "Sigla La Andrei – Sandwich mic crispy",
       "available": true,
       "visible": true,
       "badge": ""
@@ -421,8 +421,8 @@ window.LA_ANDREI_CONTENT = {
         "Sosuri la alegere"
       ],
       "allergens": [],
-      "image": "assets/real-panini.jpg",
-      "imageAlt": "Sandwich mare crispy",
+      "image": "assets/la-andrei-logo.png",
+      "imageAlt": "Sigla La Andrei – Sandwich mare crispy",
       "available": true,
       "visible": true,
       "badge": ""
@@ -478,8 +478,8 @@ window.LA_ANDREI_CONTENT = {
         "Castraveți murați (porția mare)"
       ],
       "allergens": [],
-      "image": "assets/shaorma-crispy-online.jpg",
-      "imageAlt": "Lipie cu pui crispy, legume și sos",
+      "image": "assets/la-andrei-logo.png",
+      "imageAlt": "Sigla La Andrei – Shaorma crispy mică/mare",
       "available": true,
       "visible": true,
       "badge": "",

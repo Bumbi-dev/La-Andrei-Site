@@ -1471,18 +1471,16 @@ address span {
 }
 
 .food-image img[src$="la-andrei-logo.png"],
-.food-card:hover .food-image img[src$="la-andrei-logo.png"] {
+.food-card:hover .food-image img[src$="la-andrei-logo.png"],
+.product-dialog-image[src$="la-andrei-logo.png"] {
     object-fit: contain;
     padding: 30px;
     transform: none;
-    background: #151515;
+    background: #151515 url("assets/blank_background.jpg") center / cover no-repeat;
 }
 
 .product-dialog-image[src$="la-andrei-logo.png"] {
-    object-fit: contain;
     padding: 35px;
-    transform: none;
-    background: #151515;
 }
 
 .product-dialog-image[src$="shaorma-crispy-online.jpg"],
